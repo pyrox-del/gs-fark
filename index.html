@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <title>Sakın Açma</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: #0f1115;
+      color: #f5f5f5;
+      font-family: Arial, sans-serif;
+    }
+    .kart {
+      max-width: 660px;
+      width: 100%;
+      padding: 32px;
+      border: 2px solid #e11d48;
+      border-radius: 12px;
+      background: #171a21;
+    }
+    h1 { color: #fb7185; margin-top: 0; font-size: 32px; }
+    h2 { color: #fda4af; font-size: 18px; margin: 20px 0 8px; }
+    li { margin: 6px 0; font-size: 16px; }
+    .alt {
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid #2a2f3a;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    button {
+      background: #e11d48;
+      color: #fff;
+      border: 0;
+      padding: 10px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    button:hover { background: #be123c; }
+    #not { color: #fbbf24; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="kart">
+    <h1>AÇMA DEDİK YA 👇</h1>
+    <p>"8-0" diye gezmeden önce genişletilmiş arşiv:</p>
+
+    <h2>Derbi &amp; Süper Kupa</h2>
+    <ul>
+      <li>Galatasaray 0 - 5 Beşiktaş (03.08.2024 - Süper Kupa)</li>
+      <li>Fenerbahçe 6 - 0 Galatasaray (06.11.2002)</li>
+      <li>Beşiktaş 5 - 0 Galatasaray (1933 ve 1940)</li>
+      <li>Galatasaray 0 - 4 Fenerbahçe (08.09.1996)</li>
+      <li>Fenerbahçe 4 - 0 Galatasaray (22.04.2006)</li>
+      <li>Fenerbahçe 5 - 1 Galatasaray (15.04.1990)</li>
+    </ul>
+
+    <h2>Avrupa Geceleri</h2>
+    <ul>
+      <li>Bayern Münih 6 - 0 Galatasaray (1972 - Şampiyon Kulüpler Kupası)</li>
+      <li>Real Madrid 6 - 0 Galatasaray (2019 - Şampiyonlar Ligi)</li>
+      <li>Chelsea 5 - 0 Galatasaray (1999 - Şampiyonlar Ligi)</li>
+      <li>Arsenal 4 - 1 Galatasaray (2014 - Şampiyonlar Ligi)</li>
+      <li>Borussia Dortmund 4 - 1 Galatasaray (2014 - Şampiyonlar Ligi)</li>
+      <li>Barselona FK 4 - 1 Galatasaray (13.10.2026 - Şampiyonlar Ligi)</li>
+    </ul>
+
+    <h2>Lig &amp; Kupa</h2>
+    <ul>
+      <li>Bursaspor 5 - 0 Galatasaray (02.11.2001)</li>
+      <li>Çaykur Rizespor 5 - 0 Galatasaray (Türkiye Kupası)</li>
+      <li>İstanbul Başakşehir 5 - 1 Galatasaray (18.11.2017)</li>
+      <li>İstanbul Başakşehir 4 - 0 Galatasaray (26.10.2014 &amp; 10.04.2017)</li>
+      <li>Galatasaray 0 - 4 Kocaelispor (04.05.1996)</li>
+      <li>Galatasaray 0 - 4 Kasımpaşa (19.04.2014)</li>
+      <li>Trabzonspor 4 - 0 Galatasaray (19.09.2026)</li>
+    </ul>
+
+    <div class="alt">
+      <span id="not">8-0 sayacı: 0 kez doğrulandı.</span>
+      <button onclick="say()">İtiraz Et</button>
+    </div>
+  </div>
+
+  <script>
+    let n = 0;
+    const laflar = [
+      "Hâlâ 8-0 diyor...",
+      "Arşivi kaydırmayı unuttu galiba.",
+      "Bir sonraki sekmede 6-0 var, devam et.",
+      "Kapatıp Beşiktaş 8-0 Liverpool yazmaya gitti."
+    ];
+    function say() {
+      n++;
+      const satir = laflar[Math.min(n - 1, laflar.length - 1)];
+      document.getElementById("not").textContent = `İtiraz #${n}: ${satir}`;
+    }
+  </script>
+</body>
+</html>
